@@ -1,0 +1,29 @@
+{% comment %}
+  3D Viewer Block - Displays product 3D models with SparkJS and DeepAR VTO
+{% endcomment %}
+
+<div id="spark-container" style="width: 100%; height: 500px; position: relative;">
+  <p id="loading-text" style="text-align: center; padding-top: 200px; color: #999;">Loading 3D model...</p>
+</div>
+
+<button id="start-vto-btn" 
+  style="margin-top: 10px; padding: 10px 20px; background-color: #000; color: #fff; border: none; cursor: pointer; border-radius: 4px;">
+  Probar en Realidad Aumentada (VTO)
+</button>
+
+<div id="deepar-modal" 
+  style="display:none; position: fixed; z-index: 9999; top:0; left:0; width:100vw; height:100vh; background: black;">
+  <canvas id="deepar-canvas" style="width: 100%; height: 100%;"></canvas>
+  <button id="close-vto" 
+    style="position: absolute; top: 20px; right: 20px; padding: 10px 20px; background-color: #fff; color: #000; border: none; cursor: pointer; border-radius: 4px;">
+    Cerrar
+  </button>
+</div>
+
+<script>
+  window.myProduct3DModel = "{{ product.metafields.3d_app.model_url }}";
+  window.shopifyShop = Shopify.shop;
+</script>
+
+<script src="{{ 'spark-integration.js' | asset_url }}" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/deepar/js/deepar.js" defer></script>

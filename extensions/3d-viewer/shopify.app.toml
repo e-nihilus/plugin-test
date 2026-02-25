@@ -1,0 +1,6 @@
+scopes = "write_products,read_products"
+
+[extension]
+name = "3D Viewer Extension"
+handle = "3d-viewer"
+type = "theme"
